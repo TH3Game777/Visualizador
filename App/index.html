@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b12">
+  <title>Galería</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main id="construction-screen" class="construction-screen" aria-label="Sitio en construcción">
+    <svg class="construction-art" viewBox="0 0 360 240" role="img" aria-label="Ilustración de una obra en construcción">
+      <defs>
+        <linearGradient id="building" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#142538"/>
+          <stop offset="1" stop-color="#0d1826"/>
+        </linearGradient>
+      </defs>
+      <path d="M28 205h304" fill="none" stroke="#1b3042" stroke-width="3" stroke-linecap="round"/>
+      <path d="M76 205v-91h82v91" fill="url(#building)" stroke="#67c8ff" stroke-opacity=".72" stroke-width="2"/>
+      <path d="M92 205v-69h18v21H92m37-21h18v21h-18m-37 14h18v20H92m37-20h18v20h-18" fill="#45e0d0" fill-opacity=".55"/>
+      <path d="M67 114h101M74 93h88M83 72h72M84 72v133m68-133v133M73 93h16m-16 21h16m-16 22h16m-16 22h16m-16 22h16m51-67h16m-16 22h16m-16 22h16m-16 22h16" fill="none" stroke="#67c8ff" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M229 205V42m-14 0h102m-75 0 34 20m-34-20-34 20m34-20V27m-9 0h18m-18 15v44m0 0 12 9 12-9" fill="none" stroke="#45e0d0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M208 205h44l-7-19h-30z" fill="#142538" stroke="#45e0d0" stroke-width="2"/>
+      <path d="M286 205h28l-5-28h-18z" fill="#142538" stroke="#67c8ff" stroke-width="2"/>
+      <path d="M291 190h17m-14 7h14" stroke="#67c8ff" stroke-width="2"/>
+      <circle cx="229" cy="27" r="4" fill="#67c8ff"/>
+      <circle cx="63" cy="54" r="3" fill="#45e0d0"/>
+      <circle cx="300" cy="107" r="3" fill="#67c8ff"/>
+    </svg>
+    <p class="construction-title">Sitio en construcción</p>
+  </main>
+
+  <main id="gallery-screen" class="viewer" aria-label="Visor de fotos y videos" hidden>
+    <section id="viewer-stage" class="viewer-stage" aria-live="polite">
+      <div id="viewer-content" class="viewer-content"></div>
+      <div id="loading" class="loading" role="status" aria-label="Cargando" hidden></div>
+      <div id="empty-state" class="empty-state" hidden>No hay fotos ni videos compatibles.</div>
+      <div id="error-panel" class="error-panel" hidden>
+        <p id="error-message"></p>
+        <button id="retry" type="button">Reintentar</button>
+      </div>
+    </section>
+    <nav class="viewer-navigation" aria-label="Navegación de archivos">
+      <button id="viewer-prev" class="nav-button" type="button" aria-label="Foto o video anterior" disabled><span aria-hidden="true">‹</span></button>
+      <span id="viewer-position" class="viewer-position" role="status"></span>
+      <button id="viewer-next" class="nav-button" type="button" aria-label="Foto o video siguiente" disabled><span aria-hidden="true">›</span></button>
+    </nav>
+  </main>
+</body>
+</html>

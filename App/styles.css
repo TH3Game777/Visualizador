@@ -1,0 +1,161 @@
+:root {
+  color-scheme: dark;
+  --bg: #070b12;
+  --panel: #101925;
+  --soft: #0c1420;
+  --line: #1b3042;
+  --sky: #67c8ff;
+  --aqua: #45e0d0;
+  --text: #edf8ff;
+  --muted: #9ab0c0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; min-width: 320px; height: 100%; margin: 0; overflow: hidden; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 65% -18%, rgba(42,127,169,.16), transparent 48%), var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+button { color: inherit; font: inherit; }
+button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.construction-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, rgba(42,127,169,.15), transparent 55%), var(--bg);
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.construction-art { display: block; width: min(82vw, 360px); height: auto; }
+.construction-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: .09em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  background: var(--bg);
+}
+.viewer-stage {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.viewer-content { display: grid; width: 100%; height: 100%; place-items: center; }
+.current-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+video.current-media { background: #000; }
+
+.loading {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(103,200,255,.18);
+  border-top-color: var(--aqua);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.empty-state, .error-panel {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(88%, 440px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(16,25,37,.96);
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  transform: translate(-50%, -50%);
+}
+.error-panel { border-color: rgba(240,130,120,.32); color: #ffd4cf; }
+.error-panel p { margin: 0 0 14px; }
+.error-panel button {
+  padding: 10px 16px;
+  border: 1px solid rgba(103,200,255,.35);
+  border-radius: 10px;
+  color: var(--sky);
+  background: var(--soft);
+}
+
+.viewer-navigation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  border-top: 1px solid rgba(27,48,66,.72);
+  background: rgba(7,11,18,.96);
+}
+.nav-button {
+  display: grid;
+  width: 48px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--sky);
+  background: var(--panel);
+  font-size: 30px;
+  font-weight: 300;
+  cursor: pointer;
+}
+.nav-button:last-child { justify-self: end; }
+.nav-button:disabled { opacity: .25; cursor: default; }
+.viewer-position { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 700px) {
+  .viewer-navigation { min-height: 72px; padding-left: 28px; padding-right: 28px; }
+  .nav-button { width: 52px; height: 48px; }
+}
